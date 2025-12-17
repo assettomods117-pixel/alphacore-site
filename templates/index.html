@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AlphaCore - Roleta</title>
+  <style>
+    body { font-family: Arial; background:#111; color:#fff; text-align:center; }
+    button { padding:15px; font-size:18px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <h1>🎰 AlphaCore</h1>
+  <input id="player" placeholder="Nick do Minecraft"><br><br>
+  <button onclick="roll()">Roletar código</button>
+  <p id="out"></p>
+
+<script>
+function roll(){
+  const p = document.getElementById("player").value;
+  fetch("/roll?player=" + p)
+    .then(r=>r.text())
+    .then(t=>document.getElementById("out").innerText = "Código: " + t);
+}
+</script>
+</body>
+</html>
